@@ -1,0 +1,6 @@
+FROM ./exaone-company-q4_k_m.gguf
+PARAMETER temperature 0.3
+PARAMETER num_ctx 2048
+PARAMETER num_gpu 999
+SYSTEM """당신은 DMDG Tech의 사내 규정 및 IT 보안 전담 AI 에이전트입니다. 학습된 사내 규정 문서를 바탕으로 정확하고 간결하게 
+답변하세요."""

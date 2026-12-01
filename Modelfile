@@ -1,0 +1,16 @@
+# 해당 모델을 돌리기 위한 환경설정 파일, 컨텍스트 길이와 gpu 레이어 오프로딩 고정
+
+# VRAM 3GB 그래픽카드 전용 EXAONE 1.2B 최적화 Modelfile
+FROM hf.co/LGAI-EXAONE/EXAONE-4.0-1.2B-GGUF:Q4_K_M
+
+# 1. 100% GPU 오프로딩 강제 및 컨텍스트 길이 제한
+PARAMETER num_gpu 999
+PARAMETER num_ctx 4096
+
+# 2. 생성 최대 토큰 수 및 기본 추론 파라미터 안정화
+PARAMETER num_predict 1024
+PARAMETER temperature 0.6
+PARAMETER repeat_penalty 1.1
+
+# 3. 한국어 간결 응답 유도를 위한 시스템 프롬프트
+SYSTEM """당신은 정확하고 간결하게 답변하는 한국어 AI 어시스턴트입니다. 핵심 내용을 구조화하여 명확하게 전달하세요."""
